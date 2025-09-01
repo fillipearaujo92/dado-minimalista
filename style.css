@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --color-1: #e74c3c; /* Vermelho */
+  --color-2: #3498db; /* Azul */
+  --color-3: #f1c40f; /* Amarelo */
+  --color-4: #2ecc71; /* Verde */
+  --color-5: #9b59b6; /* Roxo */
+  --color-6: #e67e22; /* Laranja */
+  --dot-color: #000000;
+  --initial-bg: #111111;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Press Start 2P", system-ui;
+}
+
+.app-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--initial-bg);
+    transition: background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.dice-viewport {
+    width: 20vmin;
+    height: 20vmin;
+    position: relative;
+}
+
+.dice {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    gap: 15%;
+    padding: 10%;
+    position: absolute;
+    background-color: white;
+    border-radius: 15%;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.dice.is-entering {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.dice.is-exiting {
+    opacity: 0;
+    transform: scale(0.9);
+}
+
+.face-1 {grid-template-areas: ". . ." ". a ." ". . ."}
+.face-2 {grid-template-areas: "a . ." ". . ." ". . b"}
+.face-3 {grid-template-areas: "a . ." ". b ." ". . c"}
+.face-4 {grid-template-areas: "a . b" ". . ." "c . d"}
+.face-5 {grid-template-areas: "a . b" ". c ." "d . e"}
+.face-6 {grid-template-areas: "a . b" "c . d" "e . f"}
+
+.dot {
+    background-color: var(--dot-color);
+    border-radius: 50%;
+}
+
+.dot:nth-child(1) {grid-area: a;} .dot:nth-child(2) {grid-area: b;}
+.dot:nth-child(3) {grid-area: c;} .dot:nth-child(4) {grid-area: d;}
+.dot:nth-child(5) {grid-area: e;} .dot:nth-child(6) {grid-area: f;}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--initial-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    cursor: pointer;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+#instruction {
+    color: white;
+    font-size: 5vmin;
+    font-weight: 500;
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(0.98);
+        opacity: 0.7;
+    }
+}
